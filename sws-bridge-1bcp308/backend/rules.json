@@ -1,0 +1,83 @@
+{
+  "contract_version": "1.0.0",
+  "project": "Civic Interoperability Bridge - Karnataka Single Window System (SWS)",
+  "sticker_format": "{ubid}:{dept}:v{n}",
+
+  "departments": {
+    "KSPCB": {
+      "full_name": "Karnataka State Pollution Control Board",
+      "base_url": "http://127.0.0.1:8001",
+      "submit_endpoint": "http://127.0.0.1:8001/mock/KSPCB/submit",
+      "officer_action_endpoint": "http://127.0.0.1:8001/mock/KSPCB/officer-action/{legacy_app_id}",
+      "application_endpoint": "http://127.0.0.1:8001/mock/KSPCB/application/{legacy_app_id}",
+      "applications_endpoint": "http://127.0.0.1:8001/mock/KSPCB/applications",
+      "chaos_endpoint": "http://127.0.0.1:8001/mock/chaos/KSPCB",
+      "prerequisites": [],
+      "release_on_status": "APPROVED"
+    },
+    "BESCOM": {
+      "full_name": "Bangalore Electricity Supply Company",
+      "base_url": "http://127.0.0.1:8002",
+      "submit_endpoint": "http://127.0.0.1:8002/mock/BESCOM/submit",
+      "officer_action_endpoint": "http://127.0.0.1:8002/mock/BESCOM/officer-action/{legacy_app_id}",
+      "application_endpoint": "http://127.0.0.1:8002/mock/BESCOM/application/{legacy_app_id}",
+      "applications_endpoint": "http://127.0.0.1:8002/mock/BESCOM/applications",
+      "chaos_endpoint": "http://127.0.0.1:8002/mock/chaos/BESCOM",
+      "prerequisites": ["KSPCB"],
+      "release_on_status": "APPROVED"
+    },
+    "FACTORIES": {
+      "full_name": "Department of Factories, Boilers, Industrial Safety & Health (e-Surakshate)",
+      "base_url": "http://127.0.0.1:8003",
+      "submit_endpoint": "http://127.0.0.1:8003/mock/FACTORIES/submit",
+      "officer_action_endpoint": "http://127.0.0.1:8003/mock/FACTORIES/officer-action/{legacy_app_id}",
+      "application_endpoint": "http://127.0.0.1:8003/mock/FACTORIES/application/{legacy_app_id}",
+      "applications_endpoint": "http://127.0.0.1:8003/mock/FACTORIES/applications",
+      "chaos_endpoint": "http://127.0.0.1:8003/mock/chaos/FACTORIES",
+      "prerequisites": ["KSPCB"],
+      "release_on_status": "APPROVED"
+    }
+  },
+
+  "canonical_fields": {
+    "enterprise_name": { "type": "string" },
+    "manager_name":    { "type": "string" },
+    "power_kw":        { "type": "number", "unit": "kW" },
+    "risk_category":   { "type": "enum", "values": ["Green", "Orange", "Red"] },
+    "plot_area_sqm":   { "type": "number", "unit": "sqm" }
+  },
+
+  "field_mappings": {
+    "KSPCB": {
+      "unit_title":    { "canonical": "enterprise_name" },
+      "occupier_name": { "canonical": "manager_name" },
+      "emission_grade":{ "canonical": "risk_category" },
+      "site_area":     { "canonical": "plot_area_sqm" }
+    },
+    "BESCOM": {
+      "consumer_firm":        { "canonical": "enterprise_name" },
+      "authorized_signatory": { "canonical": "manager_name" },
+      "sanctioned_load_kw":   { "canonical": "power_kw" }
+    },
+    "FACTORIES": {
+      "factory_name":        { "canonical": "enterprise_name" },
+      "person_looking_over": { "canonical": "manager_name" },
+      "hazard_level":        { "canonical": "risk_category" },
+      "floor_area_sqm":      { "canonical": "plot_area_sqm" },
+      "installed_hp": {
+        "canonical": "power_kw",
+        "multiplier": 1.341,
+        "round_digits": 2,
+        "note": "canonical -> legacy: power_kw * multiplier; legacy -> canonical: installed_hp / multiplier"
+      }
+    }
+  },
+
+  "routing_rules": {
+    "risk_category":   ["KSPCB", "FACTORIES"],
+    "power_kw":        ["BESCOM", "FACTORIES"],
+    "manager_name":    ["KSPCB", "BESCOM", "FACTORIES"],
+    "enterprise_name": ["KSPCB", "BESCOM", "FACTORIES"],
+    "plot_area_sqm":   ["KSPCB", "FACTORIES"]
+  }
+}

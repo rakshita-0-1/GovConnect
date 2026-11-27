@@ -1,0 +1,1798 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Civic Interoperability Bridge — Karnataka SWS Pavilion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Refined Civic Pavilion & Architectural Ledger Palette */
+      --bg-canvas: #F5F3EE;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F9F7F3;
+      --bg-muted: #EFECE4;
+
+      --ink: #0F172A;
+      --ink-body: #334155;
+      --ink-muted: #64748B;
+
+      --forest: #0D5C63;
+      --forest-soft: rgba(13, 92, 99, 0.08);
+      --cobalt: #1D4ED8;
+      --cobalt-soft: rgba(29, 78, 216, 0.08);
+      --terracotta: #C2410C;
+      --terracotta-soft: rgba(194, 65, 12, 0.08);
+      --crimson: #BE123C;
+      --crimson-soft: rgba(190, 18, 60, 0.08);
+      --emerald: #059669;
+      --emerald-soft: rgba(5, 150, 105, 0.10);
+      --amber: #D97706;
+      --amber-soft: rgba(217, 119, 6, 0.10);
+
+      --hairline: rgba(15, 23, 42, 0.10);
+      --hairline-strong: rgba(15, 23, 42, 0.18);
+      --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 28px -12px rgba(15, 23, 42, 0.09);
+      --shadow-lift: 0 4px 12px -2px rgba(15, 23, 42, 0.08), 0 16px 32px -12px rgba(15, 23, 42, 0.12);
+      --shadow-btn: 0 1px 2px rgba(15, 23, 42, 0.06);
+
+      --radius: 14px;
+      --radius-sm: 9px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+      --font-display: "Fraunces", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font: 14px/1.55 var(--font-sans);
+      color: var(--ink);
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(at 15% 0%, rgba(13, 92, 99, 0.05) 0px, transparent 50%),
+        radial-gradient(at 85% 0%, rgba(29, 78, 216, 0.045) 0px, transparent 50%),
+        linear-gradient(to right, rgba(15, 23, 42, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Slim Architectural Tri-Band Accent Rail */
+    .pavilion-rail {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      height: 3.5px;
+    }
+    .pavilion-rail span:nth-child(1) { background: var(--forest); }
+    .pavilion-rail span:nth-child(2) { background: var(--cobalt); }
+    .pavilion-rail span:nth-child(3) { background: var(--terracotta); }
+
+    header {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--hairline);
+      padding: 16px max(24px, calc((100vw - 1400px) / 2));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .civic-emblem {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      border: 1px solid var(--hairline-strong);
+      background: linear-gradient(135deg, #0D5C63 0%, #0F172A 100%);
+      box-shadow: 0 6px 16px -6px rgba(13, 92, 99, 0.45);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .civic-emblem::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, rgba(255,255,255,0.22) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    .kicker-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 3px;
+    }
+
+    .badge-ink {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg-muted);
+      color: var(--ink-body);
+      border: 1px solid var(--hairline);
+    }
+
+    .sync-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(5, 150, 105, 0.28);
+      background: var(--emerald-soft);
+      color: #065F46;
+    }
+
+    .sync-tag.offline {
+      border-color: rgba(217, 119, 6, 0.35);
+      background: var(--amber-soft);
+      color: #92400E;
+    }
+
+    .dot-live {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      animation: pulse 2s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.75); }
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(20px, 2.4vw, 27px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+      margin: 0;
+    }
+
+    .sub-line {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .picker-field {
+      display: grid;
+      gap: 4px;
+    }
+
+    .picker-field span {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    header select {
+      min-width: 255px;
+      max-width: 340px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--radius-sm);
+      padding: 8px 11px;
+      background: var(--bg-subtle);
+      color: var(--ink);
+      box-shadow: var(--shadow-btn);
+    }
+
+    .wrap {
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 22px 24px 56px;
+      flex: 1;
+    }
+
+    /* Sleek 7-Tab Pavilion Navigation Strip */
+    .pavilion-nav {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 22px;
+      overflow-x: auto;
+      padding: 5px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .pavilion-nav button {
+      background: transparent;
+      color: var(--ink-body);
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: none;
+      transition: background 0.16s var(--ease), color 0.16s, border-color 0.16s, box-shadow 0.16s;
+    }
+
+    .pavilion-nav button:hover {
+      background: rgba(15, 23, 42, 0.04);
+      color: var(--ink);
+      transform: none;
+      box-shadow: none;
+    }
+
+    .pavilion-nav button.active {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+      box-shadow: 0 3px 10px -2px rgba(15, 23, 42, 0.25);
+      transform: none;
+    }
+
+    .tab-num {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.14);
+    }
+    .pavilion-nav button:not(.active) .tab-num {
+      background: var(--bg-muted);
+      color: var(--ink-muted);
+    }
+
+    .tab-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .nav-counter {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--bg-muted);
+      color: var(--ink);
+      border: 1px solid var(--hairline);
+    }
+
+    .pavilion-nav button.active .nav-counter {
+      background: rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .nav-counter.alert {
+      background: var(--crimson);
+      color: #FFFFFF;
+      border-color: var(--crimson);
+    }
+
+    /* Refined Buttons & Inputs */
+    button, input, select, textarea { font: inherit; }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: #FFFFFF;
+      border-radius: var(--radius-sm);
+      padding: 9px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-btn);
+      transition: transform 0.15s var(--ease), box-shadow 0.15s, background 0.15s, filter 0.15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    button:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px -4px rgba(15, 23, 42, 0.22);
+    }
+
+    button:active:not(:disabled) {
+      transform: translateY(0);
+      box-shadow: var(--shadow-btn);
+    }
+
+    button:disabled { opacity: 0.42; cursor: not-allowed; box-shadow: none; transform: none; }
+
+    button.btn-cobalt { background: var(--cobalt); border-color: var(--cobalt); color: #FFFFFF; }
+    button.btn-forest { background: var(--forest); border-color: var(--forest); color: #FFFFFF; }
+    button.btn-terracotta { background: var(--terracotta); border-color: var(--terracotta); color: #FFFFFF; }
+    button.btn-pearl {
+      background: linear-gradient(135deg, #F8FAFC 0%, #E0F2FE 100%);
+      border-color: rgba(29, 78, 216, 0.28);
+      color: var(--ink);
+    }
+    button.danger { background: var(--crimson); border-color: var(--crimson); color: #FFFFFF; }
+    button.secondary {
+      background: var(--bg-surface);
+      color: var(--ink);
+      border: 1px solid var(--hairline-strong);
+    }
+    button.secondary:hover:not(:disabled) { background: var(--bg-subtle); }
+
+    label.field-wrap {
+      display: grid;
+      gap: 6px;
+    }
+
+    .field-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .field-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .field-code {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-muted);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 9.5px 12px;
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+    }
+
+    input::placeholder, textarea::placeholder { color: #94A3B8; }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--cobalt);
+      box-shadow: 0 0 0 3px var(--cobalt-soft);
+    }
+
+    /* Sleek Risk Category Segmented Selector */
+    .risk-selector {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--bg-subtle);
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--hairline-strong);
+    }
+
+    .risk-btn {
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 6px 8px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      background: transparent;
+      color: var(--ink-body);
+      user-select: none;
+      transition: all 0.15s var(--ease);
+    }
+
+    .risk-btn:hover { color: var(--ink); }
+    .risk-btn[data-val="Green"].selected {
+      background: #D1FAE5; color: #065F46; border-color: rgba(5, 150, 105, 0.35);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+    }
+    .risk-btn[data-val="Orange"].selected {
+      background: #FEF3C7; color: #92400E; border-color: rgba(217, 119, 6, 0.35);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+    }
+    .risk-btn[data-val="Red"].selected {
+      background: #FFE4E6; color: #9F1239; border-color: rgba(190, 18, 60, 0.35);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+    }
+
+    /* Architectural Pavilion Cards */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      animation: reveal 0.28s var(--ease) both;
+      overflow: hidden;
+    }
+
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card.accent-forest { border-top: 3px solid var(--forest); }
+    .card.accent-cobalt { border-top: 3px solid var(--cobalt); }
+    .card.accent-terracotta { border-top: 3px solid var(--terracotta); }
+    .card.accent-alert { border-top: 3px solid var(--crimson); border-color: rgba(190, 18, 60, 0.3); }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0 0 3px;
+    }
+
+    .card-sub {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    .spec-pill {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--hairline);
+      border-radius: 999px;
+      color: var(--ink-body);
+    }
+
+    .fields-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    /* 3-Step Citizen Progress Stepper */
+    .journey-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .journey-node {
+      background: var(--bg-surface);
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .journey-node.done {
+      background: linear-gradient(135deg, #FFFFFF 0%, #ECFDF5 100%);
+      border-color: rgba(5, 150, 105, 0.28);
+    }
+
+    .journey-node.active {
+      background: linear-gradient(135deg, #FFFFFF 0%, #EFF6FF 100%);
+      border-color: rgba(29, 78, 216, 0.28);
+    }
+
+    .journey-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--bg-subtle);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 12px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      color: var(--ink);
+    }
+
+    .journey-node.done .journey-num {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #FFFFFF;
+    }
+
+    .journey-node.active .journey-num {
+      background: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    .journey-node h4 { margin: 0; font-size: 13px; font-weight: 700; }
+    .journey-node p { margin: 1px 0 0; font-size: 11.5px; color: var(--ink-muted); }
+
+    /* Citizen Holographic UBID Express Pass (Sleek Foil Seal) */
+    .ubid-pass {
+      background: linear-gradient(125deg, #FFFFFF 0%, #F0F9FF 48%, #ECFDF5 100%);
+      border: 1px solid rgba(13, 92, 99, 0.25);
+      border-left: 4px solid var(--forest);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ubid-pass::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.65) 50%, transparent 70%);
+      transform: translateX(-100%);
+      animation: foilSheen 6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes foilSheen {
+      0%, 70% { transform: translateX(-100%); }
+      95%, 100% { transform: translateX(100%); }
+    }
+
+    .ubid-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(29, 78, 216, 0.25);
+      background: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+    }
+
+    /* High-Precision Dark VFX Saga Topology Canvas (Tab 02) */
+    .vfx-stage {
+      background: radial-gradient(circle at 15% 15%, #1E293B 0%, #090D16 78%);
+      color: #F8FAFC;
+      border: 1px solid #1E293B;
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      overflow-x: auto;
+      position: relative;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+
+    .vfx-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: #94A3B8;
+      letter-spacing: 0.08em;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .vfx-svg { width: 100%; min-width: 760px; height: auto; display: block; }
+    .packet-stream { stroke-dasharray: 7 5; animation: dashStream 1.1s linear infinite; }
+    @keyframes dashStream { to { stroke-dashoffset: -24; } }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 > .card, .grid-2 > .card { margin-bottom: 0; }
+
+    /* Sleek Status Pills */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      text-transform: uppercase;
+    }
+    .approved { background: #DCFCE7; color: #166534; border-color: rgba(22, 101, 52, 0.22); }
+    .pending_review, .amendment_pending { background: #DBEAFE; color: #1E40AF; border-color: rgba(30, 64, 175, 0.22); }
+    .locked_prerequisite { background: #FEF3C7; color: #92400E; border-color: rgba(146, 64, 14, 0.22); }
+    .failed_retry, .conflict_hold, .rejected { background: #FFE4E6; color: #9F1239; border-color: rgba(159, 18, 57, 0.25); }
+    .not_started { background: #F1F5F9; color: #475569; border-color: rgba(71, 85, 105, 0.2); }
+
+    dl {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      font-size: 12px;
+      margin: 12px 0 0;
+      padding-top: 10px;
+      border-top: 1px solid var(--hairline);
+    }
+    dt { color: var(--ink-muted); }
+    dd { margin: 0; text-align: right; font-family: var(--font-mono); font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      background: #0B1120;
+      color: #E2E8F0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 1.5;
+      margin: 9px 0;
+      border: 1px solid #1E293B;
+    }
+
+    .scroll { overflow-x: auto; border: 1px solid var(--hairline); border-radius: 10px; }
+    table { border-collapse: collapse; width: 100%; text-align: left; font-size: 12.5px; }
+    th, td { border-bottom: 1px solid var(--hairline); padding: 10px 13px; vertical-align: top; }
+    th {
+      background: var(--bg-subtle);
+      color: var(--ink-body);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--hairline-strong);
+    }
+    tbody tr:hover { background: rgba(249, 247, 243, 0.85); }
+
+    .unit-tag {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 2px 8px;
+      background: var(--emerald-soft);
+      border: 1px solid rgba(5, 150, 105, 0.3);
+      color: #065F46;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+    }
+
+    .hold-banner {
+      padding: 14px 18px;
+      background: var(--crimson-soft);
+      border: 1px solid rgba(190, 18, 60, 0.3);
+      border-left: 4px solid var(--crimson);
+      border-radius: 12px;
+      color: #881337;
+      font-weight: 600;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .gate-banner {
+      padding: 12px 16px;
+      background: var(--amber-soft);
+      border: 1px solid rgba(217, 119, 6, 0.3);
+      border-left: 4px solid var(--amber);
+      border-radius: 10px;
+      color: #92400E;
+      font-size: 12.5px;
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+
+    /* Sleek Corner Toast Notifications */
+    .toast-stack {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 1000;
+      max-width: 400px;
+    }
+
+    .toast {
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(8px);
+      color: #F8FAFC;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-left: 4px solid #34D399;
+      padding: 12px 15px;
+      border-radius: 10px;
+      box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.35);
+      font-size: 12.5px;
+      animation: slideUp 0.22s var(--ease);
+    }
+    .toast.error { border-left-color: #FB7185; }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Slide-Over Hash Drawer (Audit Verification Only) */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.42);
+      backdrop-filter: blur(3px);
+      z-index: 950;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .drawer-panel {
+      width: min(520px, 100vw);
+      height: 100%;
+      background: var(--bg-surface);
+      border-left: 1px solid var(--hairline-strong);
+      box-shadow: -16px 0 40px rgba(15, 23, 42, 0.16);
+      padding: 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      animation: drawerIn 0.22s var(--ease);
+    }
+    @keyframes drawerIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
+
+    /* Reset Confirmation Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.48);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 980;
+    }
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--hairline-strong);
+      border-top: 4px solid var(--crimson);
+      border-radius: 14px;
+      max-width: 440px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: var(--shadow-lift);
+    }
+
+    .actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .hidden { display: none !important; }
+    .muted { color: var(--ink-muted); }
+    .mono { font-family: var(--font-mono); }
+
+    footer {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--hairline);
+      text-align: center;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      padding: 15px;
+    }
+
+    @media (max-width: 1024px) {
+      .grid-3, .grid-2, .journey-strip { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .wrap, header { padding: 16px; }
+    }
+    @media print {
+      header button, .pavilion-nav, #createCard, #amendZone, footer, .toast-stack { display: none !important; }
+      body { background: #fff; }
+      .card, .ubid-pass { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="pavilion-rail"><span></span><span></span><span></span></div>
+
+  <header>
+    <div class="brand-group">
+      <div class="civic-emblem" title="Karnataka SWS Civic Seal">
+        <svg width="26" height="26" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 5L29 10V18C29 24.5 24.3 29.8 18 31.5C11.7 29.8 7 24.5 7 18V10L18 5Z" stroke="#99F6E4" stroke-width="2" fill="rgba(255,255,255,0.08)"/>
+          <path d="M13 18.5L16.5 22L23.5 14.5" stroke="#A7F3D0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="kicker-strip">
+          <span class="badge-ink">KARNATAKA SWS · DSCE 1BCP308</span>
+          <span class="sync-tag" id="connBadge"><span class="dot-live"></span>LIVE API :8000 · 5000ms</span>
+        </div>
+        <h1>Civic Interoperability Bridge</h1>
+        <div class="sub-line">
+          Once-only canonical citizen intake · Event-driven Bridge orchestration · Isolated department portals
+        </div>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <div class="picker-field">
+        <span>Active Master UBID</span>
+        <select id="ubidSelect"><option value="">Select UBID</option></select>
+      </div>
+      <button type="button" class="secondary" id="refreshBtn">↻ Sync All</button>
+      <button type="button" class="danger" id="resetBtn">Reset Demo</button>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <nav class="pavilion-nav" id="nav" aria-label="Control Plane Tabs"></nav>
+
+    <main>
+      <!-- TAB 01: SWS CITIZEN PORTAL -->
+      <section id="tab0">
+        <div class="journey-strip" id="journeyStrip"></div>
+
+        <div class="card accent-cobalt" id="createCard">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">SWS Single-Window Citizen Intake</h2>
+              <p class="card-sub">Submit your enterprise application once. Clearances across KSPCB, BESCOM, and Factories are coordinated automatically.</p>
+            </div>
+            <span class="spec-pill">POST /api/sws/applications</span>
+          </div>
+
+          <form id="createForm">
+            <div class="fields-grid" id="createFields"></div>
+            <div class="actions">
+              <button type="submit" class="btn-cobalt">Submit Canonical Application →</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="citizenTrackerZone"></div>
+        <div id="amendZone"></div>
+      </section>
+
+      <!-- TAB 02: SWS BRIDGE (:8000) -->
+      <section id="tab1" class="hidden">
+        <div id="bridgeHubZone"></div>
+      </section>
+
+      <!-- TAB 03: KSPCB PORTAL (:8001) -->
+      <section id="tab2" class="hidden">
+        <div id="portal_KSPCB"></div>
+      </section>
+
+      <!-- TAB 04: BESCOM PORTAL (:8002) -->
+      <section id="tab3" class="hidden">
+        <div id="portal_BESCOM"></div>
+      </section>
+
+      <!-- TAB 05: FACTORIES PORTAL (:8003) -->
+      <section id="tab4" class="hidden">
+        <div id="portal_FACTORIES"></div>
+      </section>
+
+      <!-- TAB 06: KUM ADJUDICATION DESK -->
+      <section id="tab5" class="hidden">
+        <div class="card-head" style="border:none;padding-bottom:6px">
+          <div>
+            <h2 class="card-title">KUM Nodal Officer Adjudication Desk</h2>
+            <p class="card-sub">Side-by-side resolution when citizen SWS amendments collide with field-officer inspection edits in <code>CONFLICT_HOLD</code>.</p>
+          </div>
+          <span class="spec-pill">POST /api/kum/conflicts/{ubid}/resolve</span>
+        </div>
+        <div id="conflictsZone"></div>
+      </section>
+
+      <!-- TAB 07: SHA-256 AUDIT LEDGER & STICKERS -->
+      <section id="tab6" class="hidden">
+        <div id="ledgerZone"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Slide-Over Hash Inspector Drawer (Only triggered by Verify Hash button) -->
+  <div id="drawerBackdrop" class="drawer-backdrop hidden">
+    <aside class="drawer-panel" role="dialog" aria-modal="true">
+      <div class="card-head">
+        <div>
+          <span class="badge-ink" id="drawerKicker">SHA-256 VERIFICATION</span>
+          <h3 class="card-title" id="drawerTitle" style="font-size:19px;margin-top:6px">Hash Inspector</h3>
+        </div>
+        <button type="button" class="secondary" id="closeDrawer">✕ Close</button>
+      </div>
+      <div id="drawerBody"></div>
+    </aside>
+  </div>
+
+  <!-- Custom Reset Confirmation Modal -->
+  <div id="resetModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3 class="card-title" style="font-size:20px;margin-bottom:8px">Reset Entire Demo Environment?</h3>
+      <p class="card-sub" style="margin-bottom:18px">This erases all Master UBIDs, idempotency stickers, SHA-256 audit entries, and isolated department records across :8000–:8003.</p>
+      <div class="actions" style="justify-content:flex-end">
+        <button type="button" class="secondary" id="cancelReset">Cancel</button>
+        <button type="button" class="danger" id="confirmReset">Confirm Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <footer>
+    CIVIC INTEROPERABILITY BRIDGE · DSCE BENGALURU (1BCP308) · BRIDGE :8000 · KSPCB :8001 · BESCOM :8002 · FACTORIES :8003
+  </footer>
+
+  <script>
+    'use strict';
+    const $ = id => document.getElementById(id),
+      B = 'http://127.0.0.1:8000',
+      D = [
+        { code: 'KSPCB', port: 8001, name: 'Karnataka State Pollution Control Board', db: 'kspcb.db', prefix: 'PCB-401+', theme: 'forest', btn: 'btn-forest', dot: '#0D5C63', role: 'Stage 1 Environmental Consent & Emission Grade Gatekeeper' },
+        { code: 'BESCOM', port: 8002, name: 'Bangalore Electricity Supply Company', db: 'bescom.db', prefix: 'BES-9801+', theme: 'cobalt', btn: 'btn-cobalt', dot: '#1D4ED8', role: 'HT/LT Power Sanction & Load Allocation (Unlocked after KSPCB)' },
+        { code: 'FACTORIES', port: 8003, name: 'Department of Factories, Boilers & Safety', db: 'factories.db', prefix: 'FAC-101+', theme: 'terracotta', btn: 'btn-terracotta', dot: '#C2410C', role: 'Industrial Floor Safety & Installed HP Licensing (Unlocked after KSPCB)' }
+      ],
+      TABS = [
+        { num: '01', label: 'SWS Citizen Portal' },
+        { num: '02', label: 'SWS Bridge (:8000)' },
+        { num: '03', label: 'KSPCB (:8001)', dot: '#0D5C63' },
+        { num: '04', label: 'BESCOM (:8002)', dot: '#1D4ED8' },
+        { num: '05', label: 'Factories (:8003)', dot: '#C2410C' },
+        { num: '06', label: 'KUM Adjudication Desk' },
+        { num: '07', label: 'SHA-256 Audit Ledger' }
+      ],
+      FIELDS = ['enterprise_name', 'manager_name', 'plot_area_sqm', 'risk_category', 'power_kw'],
+      FIELD_META = {
+        enterprise_name: { label: 'Enterprise / Unit Name', placeholder: 'Enter enterprise or unit name' },
+        manager_name: { label: 'Authorized Manager Name', placeholder: 'Enter authorized manager name' },
+        plot_area_sqm: { label: 'Plot / Floor Area (sq.m)', placeholder: 'e.g., 1200' },
+        risk_category: { label: 'Environmental Risk Category', placeholder: '' },
+        power_kw: { label: 'Connected Power Load (kW)', placeholder: 'e.g., 75' }
+      },
+      NUM_FIELDS = new Set(['plot_area_sqm', 'power_kw', 'site_area', 'sanctioned_load_kw', 'floor_area_sqm', 'installed_hp']),
+      E = encodeURIComponent;
+
+    let apps = [], detail = null, selected = '', activeTab = 0, busy = false, loading = false, portals = {}, amendKey = '';
+
+    const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])),
+      pretty = v => typeof v === 'string' ? v : JSON.stringify(v, null, 2),
+      appPath = id => '/api/sws/applications/' + E(id),
+      mockUrl = (port, p) => `http://127.0.0.1:${port}${p}`;
+
+    function toast(title, body = '', isError = false) {
+      const el = document.createElement('div');
+      el.className = 'toast' + (isError ? ' error' : '');
+      el.innerHTML = `<strong style="display:block;margin-bottom:2px">${esc(title)}</strong>${body ? `<span style="opacity:.85;font-family:var(--font-mono);font-size:11px">${esc(body)}</span>` : ''}`;
+      $('toastStack').appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.25s'; setTimeout(() => el.remove(), 260); }, 4200);
+    }
+
+    function openDrawer(kicker, title, htmlContent) {
+      $('drawerKicker').textContent = kicker;
+      $('drawerTitle').textContent = title;
+      $('drawerBody').innerHTML = htmlContent;
+      $('drawerBackdrop').classList.remove('hidden');
+    }
+    $('closeDrawer').onclick = () => $('drawerBackdrop').classList.add('hidden');
+    $('drawerBackdrop').onclick = e => { if (e.target === $('drawerBackdrop')) $('drawerBackdrop').classList.add('hidden'); };
+
+    function translateCanonical(c = {}) {
+      const kw = Number(c.power_kw || 0);
+      const area = Number(c.plot_area_sqm || 0);
+      const hp = Number((kw * 1.341).toFixed(2));
+      return {
+        KSPCB: {
+          unit_title: c.enterprise_name || '—',
+          occupier_name: c.manager_name || '—',
+          site_area: area,
+          emission_grade: c.risk_category || 'Green'
+        },
+        BESCOM: {
+          consumer_firm: c.enterprise_name || '—',
+          authorized_signatory: c.manager_name || '—',
+          sanctioned_load_kw: kw
+        },
+        FACTORIES: {
+          factory_name: c.enterprise_name || '—',
+          person_looking_over: c.manager_name || '—',
+          floor_area_sqm: area,
+          hazard_level: c.risk_category || 'Green',
+          installed_hp: hp
+        }
+      };
+    }
+
+    async function req(url, method = 'GET', body) {
+      const r = await fetch(url, {
+        method,
+        headers: body === undefined ? {} : { 'Content-Type': 'application/json' },
+        ...(body === undefined ? {} : { body: JSON.stringify(body) })
+      });
+      const text = await r.text();
+      let j;
+      try { j = JSON.parse(text); } catch { j = text; }
+      if (!r.ok) throw Error(`${r.status}: ${pretty(j?.detail ?? j)}`);
+      $('connBadge').classList.remove('offline');
+      $('connBadge').innerHTML = '<span class="dot-live"></span>LIVE API :8000 · 5000ms';
+      return j;
+    }
+
+    const api = (p, m, b) => req(B + p, m, b);
+
+    function badge(s = 'NOT_STARTED') {
+      return `<span class="pill ${esc(s.toLowerCase())}">${esc(s)}</span>`;
+    }
+
+    function buildInput(k, v = '', withRiskPills = false) {
+      const meta = FIELD_META[k] || { label: k, placeholder: '' };
+      if (k === 'risk_category') {
+        if (withRiskPills) {
+          const val = v || 'Green';
+          return `<label class="field-wrap">
+            <span class="field-top"><span class="field-title">${esc(meta.label)}</span><span class="field-code">${k}</span></span>
+            <input type="hidden" name="${k}" value="${esc(val)}">
+            <div class="risk-selector">
+              ${['Green', 'Orange', 'Red'].map(x => `<div class="risk-btn ${x === val ? 'selected' : ''}" data-val="${x}">${x}</div>`).join('')}
+            </div>
+          </label>`;
+        }
+        return `<label class="field-wrap">
+          <span class="field-top"><span class="field-title">${esc(meta.label)}</span><span class="field-code">${k}</span></span>
+          <select name="${k}">${['Green', 'Orange', 'Red'].map(x => `<option ${x === v ? 'selected' : ''}>${x}</option>`).join('')}</select>
+        </label>`;
+      }
+      return `<label class="field-wrap">
+        <span class="field-top"><span class="field-title">${esc(meta.label)}</span><span class="field-code">${k}</span></span>
+        <input name="${k}" type="${NUM_FIELDS.has(k) ? 'number' : 'text'}" ${NUM_FIELDS.has(k) ? 'min="0" step="any"' : ''} placeholder="${esc(meta.placeholder)}" value="${esc(v)}" required>
+      </label>`;
+    }
+
+    function validateField(k, v) {
+      if (NUM_FIELDS.has(k)) {
+        if (!String(v).trim() || !Number.isFinite(Number(v)) || Number(v) < 0) throw Error('Invalid numeric value for ' + k);
+        return Number(v);
+      }
+      return v;
+    }
+
+    function collectForm(f) {
+      return Object.fromEntries([...new FormData(f)].map(([k, v]) => [k, validateField(k, v)]));
+    }
+
+    function renderTable(headers, rows) {
+      return `<div class="scroll"><table><thead><tr>${headers.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    }
+
+    function renderNav() {
+      const heldCount = apps.filter(a => a.master.conflict_flag).length;
+      const auditCount = detail?.audit_ledger?.length ?? 0;
+      const linksByDept = Object.fromEntries((detail?.department_links ?? []).map(l => [l.dept_code, l]));
+
+      $('nav').innerHTML = TABS.map((t, i) => {
+        let extra = '';
+        if (i === 2 && linksByDept.KSPCB) extra = `<span class="nav-counter">${esc(linksByDept.KSPCB.status)}</span>`;
+        if (i === 3 && linksByDept.BESCOM) extra = `<span class="nav-counter">${esc(linksByDept.BESCOM.status)}</span>`;
+        if (i === 4 && linksByDept.FACTORIES) extra = `<span class="nav-counter">${esc(linksByDept.FACTORIES.status)}</span>`;
+        if (i === 5 && heldCount > 0) extra = `<span class="nav-counter alert">${heldCount}</span>`;
+        if (i === 6 && auditCount > 0) extra = `<span class="nav-counter">${auditCount}</span>`;
+        const dotHtml = t.dot ? `<span class="tab-dot" style="background:${t.dot}"></span>` : '';
+        return `<button type="button" data-tab="${i}" class="${activeTab === i ? 'active' : ''}">${dotHtml}<span class="tab-num">${t.num}</span> ${esc(t.label)}${extra}</button>`;
+      }).join('');
+    }
+
+    window.switchTab = function(i) {
+      activeTab = i;
+      TABS.forEach((_, j) => $('tab' + j).classList.toggle('hidden', i !== j));
+      renderNav();
+      if ([2, 3, 4].includes(i)) loadPortals();
+    };
+
+    renderNav();
+    $('nav').onclick = e => {
+      const b = e.target.closest('[data-tab]');
+      if (b) window.switchTab(+b.dataset.tab);
+    };
+    window.switchTab(0);
+
+    // Initialize completely blank intake fields
+    $('createFields').innerHTML = FIELDS.map(k => buildInput(k, k === 'risk_category' ? 'Green' : '', true)).join('');
+    $('createForm').addEventListener('click', e => {
+      const btn = e.target.closest('.risk-btn');
+      if (!btn) return;
+      const wrap = btn.closest('.field-wrap');
+      wrap.querySelector('input[type="hidden"]').value = btn.dataset.val;
+      wrap.querySelectorAll('.risk-btn').forEach(p => p.classList.toggle('selected', p === btn));
+    });
+    $('createForm').addEventListener('input', () => {
+      if (!detail) renderBridgeHub();
+    });
+
+    async function runAction(fn, label = 'Action Complete') {
+      if (busy) return;
+      busy = true;
+      try {
+        const res = await fn();
+        toast(label, typeof res === 'string' ? res : 'Synchronized across Bridge.');
+      } catch (e) {
+        toast('Operation Failed', e.message, true);
+      } finally {
+        busy = false;
+        await refresh();
+      }
+    }
+
+    $('createForm').onsubmit = e => {
+      e.preventDefault();
+      runAction(async () => {
+        const r = await api('/api/sws/applications', 'POST', collectForm(e.target));
+        selected = r.ubid ?? r.master?.ubid ?? '';
+        e.target.reset();
+        $('createForm').elements.risk_category.value = 'Green';
+        $('createForm').querySelectorAll('.risk-btn').forEach(p => p.classList.toggle('selected', p.dataset.val === 'Green'));
+        return `Master UBID issued: ${selected}`;
+      }, 'Application Submitted');
+    };
+
+    $('ubidSelect').onchange = e => {
+      selected = e.target.value;
+      detail = null;
+      amendKey = '';
+      refresh();
+    };
+
+    $('refreshBtn').onclick = () => refresh(true);
+    $('resetBtn').onclick = () => $('resetModal').classList.remove('hidden');
+    $('cancelReset').onclick = () => $('resetModal').classList.add('hidden');
+    $('confirmReset').onclick = () => {
+      $('resetModal').classList.add('hidden');
+      runAction(async () => {
+        await api('/api/demo/reset?confirm=true', 'POST');
+        selected = '';
+        detail = null;
+        amendKey = '';
+        return 'All Bridge and legacy databases cleared.';
+      }, 'Demo Environment Reset');
+    };
+
+    async function refresh(manual = false) {
+      if (loading) return;
+      loading = true;
+      try {
+        const l = await api('/api/sws/applications');
+        apps = l.applications ?? [];
+        if (!apps.some(a => a.master.ubid === selected)) selected = apps[0]?.master.ubid ?? '';
+        $('ubidSelect').innerHTML = '<option value="">Select UBID</option>' +
+          apps.map(a => `<option value="${esc(a.master.ubid)}">${esc(a.master.ubid)} — ${esc(a.master.enterprise_name)}</option>`).join('');
+        $('ubidSelect').value = selected;
+        detail = selected ? await api(appPath(selected)) : null;
+
+        renderNav();
+        renderJourneyStrip();
+        renderCitizenTracker();
+        renderAmend();
+        renderBridgeHub();
+        renderConflicts();
+        renderLedger();
+        if ([2, 3, 4].includes(activeTab)) await loadPortals();
+        if (manual) toast('Synchronized', `Loaded ${apps.length} Master UBID record(s).`);
+      } catch (e) {
+        $('connBadge').classList.add('offline');
+        $('connBadge').innerHTML = '<span class="dot-live"></span>BACKEND :8000 UNREACHABLE';
+        renderBridgeHub();
+        if (manual) toast('Backend Unreachable', e.message, true);
+      } finally {
+        loading = false;
+      }
+    }
+
+    function renderJourneyStrip() {
+      const links = detail?.department_links ?? [];
+      const byDept = Object.fromEntries(links.map(l => [l.dept_code, l]));
+      const hasApp = Boolean(detail);
+      const kspcbDone = byDept.KSPCB?.status === 'APPROVED';
+      const allDone = kspcbDone && byDept.BESCOM?.status === 'APPROVED' && byDept.FACTORIES?.status === 'APPROVED';
+
+      $('journeyStrip').innerHTML = `
+        <div class="journey-node ${hasApp ? 'done' : 'active'}">
+          <div class="journey-num">${hasApp ? '✓' : '01'}</div>
+          <div>
+            <h4>Canonical SWS Intake</h4>
+            <p>${hasApp ? `Active: ${esc(detail.master.ubid)}` : 'Enter enterprise details once above'}</p>
+          </div>
+        </div>
+        <div class="journey-node ${kspcbDone ? 'done' : (hasApp ? 'active' : '')}">
+          <div class="journey-num">${kspcbDone ? '✓' : '02'}</div>
+          <div>
+            <h4>KSPCB Prerequisite Gate</h4>
+            <p>${kspcbDone ? 'Approved · BESCOM & Factories unlocked' : (hasApp ? 'Awaiting KSPCB clearance in Tab 03' : 'Pending initial submission')}</p>
+          </div>
+        </div>
+        <div class="journey-node ${allDone ? 'done' : (kspcbDone ? 'active' : '')}">
+          <div class="journey-num">${allDone ? '✓' : '03'}</div>
+          <div>
+            <h4>Parallel Utility &amp; Safety Clearances</h4>
+            <p>${allDone ? 'All 3 departments cleared!' : (kspcbDone ? 'BESCOM & Factories active in parallel' : 'Locked until KSPCB clears')}</p>
+          </div>
+        </div>`;
+    }
+
+    window.copyUbid = (ubid) => {
+      navigator.clipboard?.writeText(ubid).then(
+        () => toast('UBID Copied', `${ubid} copied to clipboard.`),
+        () => toast('Master UBID', ubid)
+      );
+    };
+
+    /* TAB 01: CITIZEN CLEARANCE TRACKER */
+    function renderCitizenTracker() {
+      if (!detail) {
+        $('citizenTrackerZone').innerHTML = `<div class="card"><p class="card-sub">Fill in the canonical intake form above to issue a Master UBID and initiate single-window clearance tracking.</p></div>`;
+        return;
+      }
+      const m = detail.master,
+        links = detail.department_links ?? [],
+        byDept = Object.fromEntries(links.map(l => [l.dept_code, l])),
+        tabMap = { KSPCB: 2, BESCOM: 3, FACTORIES: 4 };
+
+      $('citizenTrackerZone').innerHTML = `
+        ${m.conflict_flag ? `<div class="hold-banner"><div><strong>APPLICATION ON HOLD:</strong> A field divergence between your SWS filing and department inspection data is under KUM Nodal review.</div><button type="button" class="danger" onclick="switchTab(5)">Open KUM Desk →</button></div>` : ''}
+
+        <div class="ubid-pass">
+          <div>
+            <div class="badge-ink" style="display:inline-block;margin-bottom:6px">SINGLE-WINDOW CITIZEN PASS · SAFE TO CLOSE</div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+              <span class="ubid-chip">${esc(m.ubid)}</span>
+              <strong style="font-size:16px">${esc(m.enterprise_name)}</strong>
+              <span class="spec-pill">Filing v${m.version}</span>
+            </div>
+          </div>
+          <div class="actions">
+            <button type="button" class="secondary" onclick="copyUbid('${esc(m.ubid)}')">⎘ Copy UBID</button>
+            <button type="button" class="secondary" onclick="window.print()">⎙ Print Pass</button>
+            <button type="button" class="btn-pearl" onclick="switchTab(1)">Inspect Bridge (:8000) →</button>
+          </div>
+        </div>
+
+        <div class="card accent-forest">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Departmental Clearance Progress</h2>
+              <p class="card-sub">Live status across Karnataka State Pollution Control Board, BESCOM, and Directorate of Factories.</p>
+            </div>
+            <span class="spec-pill">ONCE-ONLY ORCHESTRATION</span>
+          </div>
+
+          <div class="grid-3">
+            ${D.map(d => {
+              const l = byDept[d.code] || {};
+              return `<div class="card accent-${d.theme}" style="padding:18px;box-shadow:none;background:var(--bg-subtle)">
+                <div class="card-head" style="margin-bottom:10px;padding-bottom:10px">
+                  <div>
+                    <h3 style="margin:0;font-size:15.5px">${d.code}</h3>
+                    <span class="muted" style="font-size:11.5px">${esc(d.name)}</span>
+                  </div>
+                  ${badge(l.status)}
+                </div>
+                <dl>
+                  <dt>Department Ref ID</dt><dd>${esc(l.legacy_app_id || 'Awaiting Gate')}</dd>
+                  <dt>Filing Stage</dt><dd>${esc(l.submission_type || 'INITIAL')}</dd>
+                </dl>
+                <div style="margin-top:12px">
+                  <button type="button" class="secondary" style="width:100%;font-size:12px" onclick="switchTab(${tabMap[d.code]})">Open ${d.code} Portal (:${d.port}) →</button>
+                </div>
+              </div>`;
+            }).join('')}
+          </div>
+        </div>`;
+    }
+
+    /* TAB 01: MID-FLIGHT AMENDMENT */
+    function renderAmend() {
+      if (!detail) { $('amendZone').innerHTML = ''; amendKey = ''; return; }
+      const m = detail.master, key = `${m.ubid}:${m.version}:${m.conflict_flag}`;
+      if (key === amendKey) return;
+      amendKey = key;
+
+      $('amendZone').innerHTML = `
+        <div class="card accent-terracotta">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Mid-Flight SWS Canonical Amendment</h2>
+              <p class="card-sub">Modify any application detail mid-flight. The Bridge selectively routes updates only to departments mapped to changed fields.</p>
+            </div>
+            <span class="spec-pill">PATCH /api/sws/applications/${esc(m.ubid)}</span>
+          </div>
+          <form id="amendForm">
+            <div class="fields-grid">${FIELDS.map(k => buildInput(k, m.canonical_data[k], false)).join('')}</div>
+            <button type="submit" ${m.conflict_flag ? 'disabled' : ''}>Submit Selective Amendment →</button>
+          </form>
+        </div>`;
+
+      $('amendForm').onsubmit = e => {
+        e.preventDefault();
+        runAction(async () => {
+          const all = collectForm(e.target),
+            updated_fields = Object.fromEntries(Object.entries(all).filter(([k, v]) => v !== m.canonical_data[k]));
+          if (!Object.keys(updated_fields).length) throw Error('Modify at least one field before submitting.');
+          await api(appPath(m.ubid), 'PATCH', { updated_fields });
+          return `Updated ${Object.keys(updated_fields).join(', ')}`;
+        }, 'Canonical Amendment Routed');
+      };
+    }
+
+    function statusHex(st) {
+      if (st === 'APPROVED') return '#34D399';
+      if (st === 'PENDING_REVIEW' || st === 'AMENDMENT_PENDING') return '#60A5FA';
+      if (st === 'LOCKED_PREREQUISITE') return '#FBBF24';
+      if (st === 'FAILED_RETRY' || st === 'CONFLICT_HOLD' || st === 'REJECTED') return '#FB7185';
+      return '#94A3B8';
+    }
+
+    /* TAB 02: DEDICATED SWS BRIDGE (:8000) HUB — Always Populated */
+    function renderBridgeHub() {
+      const form = $('createForm');
+      const liveDraft = {
+        enterprise_name: form?.elements.enterprise_name?.value || '',
+        manager_name: form?.elements.manager_name?.value || '',
+        plot_area_sqm: Number(form?.elements.plot_area_sqm?.value || 0),
+        risk_category: form?.elements.risk_category?.value || 'Green',
+        power_kw: Number(form?.elements.power_kw?.value || 0)
+      };
+
+      const hasMaster = Boolean(detail);
+      const m = detail?.master || { ubid: 'STANDBY — AWAITING SUBMISSION', version: 0 };
+      const c = hasMaster ? (m.canonical_data || {}) : liveDraft;
+      const links = detail?.department_links ?? [];
+      const byDept = Object.fromEntries(links.map(l => [l.dept_code, l]));
+      const kspcb = byDept.KSPCB || { status: 'READY' };
+      const bescom = byDept.BESCOM || { status: 'LOCKED_PREREQUISITE' };
+      const factories = byDept.FACTORIES || { status: 'LOCKED_PREREQUISITE' };
+      const gateOpen = kspcb.status === 'APPROVED';
+      const translated = translateCanonical(c);
+      const kw = Number(c.power_kw || 0);
+      const hp = translated.FACTORIES.installed_hp;
+
+      $('bridgeHubZone').innerHTML = `
+        <div class="card accent-cobalt">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">SWS Bridge Orchestrator (:8000) — Prerequisite Saga</h2>
+              <p class="mono" style="margin:0;font-size:12px;color:var(--cobalt);font-weight:600">${esc(m.ubid)} · Master v${m.version} · bridge.db</p>
+            </div>
+            <div class="actions">
+              <button type="button" class="btn-cobalt" id="retryBtn" ${!hasMaster || m.conflict_flag || !links.some(l => l.status === 'FAILED_RETRY') ? 'disabled' : ''}>↻ Retry Failed Departments</button>
+            </div>
+          </div>
+
+          <div class="vfx-stage">
+            <div class="vfx-bar">
+              <span>EVENT-DRIVEN SAGA CONDUIT // 127.0.0.1:8000</span>
+              <span style="color:${gateOpen ? '#34D399' : '#FBBF24'}">${gateOpen ? '● PREREQUISITE GATE OPEN — PARALLEL DISPATCH ACTIVE' : (hasMaster ? '● GATE HOLDING FOR KSPCB APPROVAL' : '● TOPOLOGY READY — SUBMIT IN TAB 01 TO ACTIVATE')}</span>
+            </div>
+            <svg class="vfx-svg" viewBox="0 0 1120 180" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <pattern id="hudGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <circle cx="1" cy="1" r="0.8" fill="rgba(148,163,184,0.18)"/>
+                </pattern>
+                <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur stdDeviation="3" result="blur"/>
+                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+              <rect width="1120" height="180" fill="url(#hudGrid)"/>
+
+              <path d="M 230 90 L 365 90" stroke="#60A5FA" stroke-width="2.5" fill="none" class="packet-stream"/>
+              <circle r="4" fill="#67E8F9" filter="url(#glow)">
+                <animateMotion dur="1.4s" repeatCount="indefinite" path="M 230 90 L 365 90"/>
+              </circle>
+
+              <path d="M 595 90 L 682 90" stroke="${gateOpen ? '#34D399' : '#FBBF24'}" stroke-width="2.5" fill="none" class="${gateOpen ? 'packet-stream' : ''}"/>
+              <path d="M 748 90 C 798 90, 800 44, 855 44" stroke="${gateOpen ? '#34D399' : '#334155'}" stroke-width="2.5" fill="none" class="${gateOpen ? 'packet-stream' : ''}"/>
+              <path d="M 748 90 C 798 90, 800 136, 855 136" stroke="${gateOpen ? '#34D399' : '#334155'}" stroke-width="2.5" fill="none" class="${gateOpen ? 'packet-stream' : ''}"/>
+
+              ${gateOpen ? `
+                <circle r="4" fill="#A7F3D0" filter="url(#glow)">
+                  <animateMotion dur="1.5s" repeatCount="indefinite" path="M 748 90 C 798 90, 800 44, 855 44"/>
+                </circle>
+                <circle r="4" fill="#A7F3D0" filter="url(#glow)">
+                  <animateMotion dur="1.5s" begin="0.35s" repeatCount="indefinite" path="M 748 90 C 798 90, 800 136, 855 136"/>
+                </circle>
+              ` : ''}
+
+              <rect x="10" y="46" width="220" height="88" rx="10" fill="#111827" stroke="#60A5FA" stroke-width="1.5"/>
+              <text x="26" y="73" fill="#67E8F9" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">SWS BRIDGE :8000</text>
+              <text x="26" y="96" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">Canonical v${m.version}</text>
+              <text x="26" y="116" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10">saga_engine.py</text>
+
+              <rect x="365" y="46" width="230" height="88" rx="10" fill="#111827" stroke="${statusHex(kspcb.status)}" stroke-width="1.8"/>
+              <text x="381" y="73" fill="#CBD5E1" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">01. KSPCB :8001</text>
+              <text x="381" y="96" fill="${statusHex(kspcb.status)}" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700">${esc(kspcb.status || 'READY')}</text>
+              <text x="381" y="116" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10">${esc(kspcb.legacy_app_id || 'kspcb.db')}</text>
+
+              <circle cx="715" cy="90" r="32" fill="#111827" stroke="${gateOpen ? '#34D399' : '#FBBF24'}" stroke-width="2" filter="url(#glow)"/>
+              <text x="715" y="86" text-anchor="middle" fill="${gateOpen ? '#A7F3D0' : '#FBBF24'}" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">GATE</text>
+              <text x="715" y="101" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">${gateOpen ? 'OPEN' : 'HOLD'}</text>
+
+              <rect x="855" y="10" width="252" height="68" rx="10" fill="#111827" stroke="${statusHex(bescom.status)}" stroke-width="1.6"/>
+              <text x="872" y="35" fill="#CBD5E1" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">02. BESCOM :8002 · ${esc(bescom.legacy_app_id || 'LOCKED')}</text>
+              <text x="872" y="58" fill="${statusHex(bescom.status)}" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">${esc(bescom.status || 'LOCKED_PREREQUISITE')}</text>
+
+              <rect x="855" y="102" width="252" height="68" rx="10" fill="#111827" stroke="${statusHex(factories.status)}" stroke-width="1.6"/>
+              <text x="872" y="127" fill="#CBD5E1" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">03. FACTORIES :8003 · ${esc(factories.legacy_app_id || 'LOCKED')}</text>
+              <text x="872" y="150" fill="${statusHex(factories.status)}" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">${esc(factories.status || 'LOCKED_PREREQUISITE')}</text>
+            </svg>
+          </div>
+
+          <div class="grid-3">
+            ${D.map(d => {
+              const l = byDept[d.code] || {};
+              return `<div class="card accent-${d.theme}" style="padding:16px;box-shadow:none;background:var(--bg-subtle)">
+                <div class="card-head" style="margin-bottom:8px;padding-bottom:8px">
+                  <h3 class="mono" style="margin:0;font-size:14.5px">${d.code} <span class="muted">:${d.port}</span></h3>
+                  ${badge(l.status || (d.code === 'KSPCB' ? 'NOT_STARTED' : 'LOCKED_PREREQUISITE'))}
+                </div>
+                <dl>
+                  <dt>Legacy ID</dt><dd>${esc(l.legacy_app_id || '—')}</dd>
+                  <dt>Synced Version</dt><dd>v${l.last_synced_version ?? 0}</dd>
+                  <dt>Dept Version</dt><dd>v${l.last_known_dept_version ?? 0}</dd>
+                  <dt>Dispatch Type</dt><dd>${esc(l.submission_type || 'INITIAL')}</dd>
+                </dl>
+              </div>`;
+            }).join('')}
+          </div>
+        </div>
+
+        <div class="card accent-forest">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Declarative Schema Translation Engine (rules.json v1.0.0)</h2>
+              <p class="card-sub">Bidirectional canonical-to-legacy field mapping, automatic unit conversion (<code>power_kw × 1.341 → installed_hp</code>), and selective routing contract.</p>
+            </div>
+            <span class="spec-pill">translator.py</span>
+          </div>
+
+          <div style="margin-bottom:18px">
+            ${renderTable(
+              ['SWS Canonical Field', hasMaster ? 'Active Value' : 'Live Draft Value', 'KSPCB (:8001)', 'BESCOM (:8002)', 'FACTORIES (:8003)', 'Routing'],
+              [
+                ['<code>enterprise_name</code>', `<strong>${esc(c.enterprise_name || '—')}</strong>`, '<code>unit_title</code>', '<code>consumer_firm</code>', '<code>factory_name</code>', 'All 3'],
+                ['<code>manager_name</code>', `<strong>${esc(c.manager_name || '—')}</strong>`, '<code>occupier_name</code>', '<code>authorized_signatory</code>', '<code>person_looking_over</code>', 'All 3'],
+                ['<code>plot_area_sqm</code>', `<strong>${esc(c.plot_area_sqm || 0)} sqm</strong>`, '<code>site_area</code>', '<span class="muted">—</span>', '<code>floor_area_sqm</code>', 'KSPCB, FACTORIES'],
+                ['<code>risk_category</code>', `<strong>${esc(c.risk_category || 'Green')}</strong>`, '<code>emission_grade</code>', '<span class="muted">—</span>', '<code>hazard_level</code>', 'KSPCB, FACTORIES'],
+                ['<code>power_kw</code>', `<strong>${kw} kW</strong>`, '<span class="muted">—</span>', `<code>sanctioned_load_kw</code> (${kw})`, `<code>installed_hp</code><br><span class="unit-tag">${kw} × 1.341 = ${hp} HP</span>`, 'BESCOM, FACTORIES']
+              ]
+            )}
+          </div>
+
+          <div class="grid-3">
+            ${D.map(d => `<div class="card accent-${d.theme}" style="padding:14px;box-shadow:none;background:var(--bg-subtle)">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+                <strong class="mono" style="font-size:12px">${d.code} Outbound JSON</strong>
+                <span class="spec-pill">:${d.port}</span>
+              </div>
+              <pre style="margin:0">${esc(pretty(translated[d.code]))}</pre>
+            </div>`).join('')}
+          </div>
+        </div>`;
+
+      const retryEl = $('retryBtn');
+      if (retryEl) {
+        retryEl.onclick = () => runAction(async () => {
+          await api(appPath(selected) + '/retry', 'POST');
+          return 'Completed retry sweep for FAILED_RETRY links.';
+        }, 'Retry Sweep Executed');
+      }
+    }
+
+    /* TABS 03, 04, 05: INDIVIDUAL LEGACY PORTALS */
+    async function loadPortals() {
+      const results = await Promise.all(D.map(async d => {
+        try {
+          const [a, c] = await Promise.all([
+            req(mockUrl(d.port, `/mock/${d.code}/applications`)),
+            req(mockUrl(d.port, `/mock/chaos/${d.code}`))
+          ]);
+          return [d.code, { records: a.applications, chaos: c.simulate_503 }];
+        } catch (e) {
+          return [d.code, { error: e.message }];
+        }
+      }));
+      portals = Object.fromEntries(results);
+      D.forEach(renderSinglePortal);
+    }
+
+    function renderSinglePortal(d) {
+      const zone = $('portal_' + d.code);
+      if (!zone) return;
+      if (zone.contains(document.activeElement) && ['INPUT', 'SELECT'].includes(document.activeElement.tagName)) return;
+
+      const p = portals[d.code] || {};
+      const selectedLink = detail?.department_links?.find(l => l.dept_code === d.code);
+      const isLocked = selectedLink?.status === 'LOCKED_PREREQUISITE';
+
+      zone.innerHTML = `
+        <div class="card ${p.chaos ? 'accent-alert' : `accent-${d.theme}`}">
+          <div class="card-head">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px">
+                <span class="badge-ink">INDEPENDENT LEGACY PORTAL · 127.0.0.1:${d.port}</span>
+                <span class="spec-pill">${d.db} · ${d.prefix}</span>
+              </div>
+              <h2 class="card-title">${d.code} — ${esc(d.name)}</h2>
+              <p class="card-sub">${esc(d.role)}</p>
+            </div>
+            <div class="actions">
+              <button type="button" class="${p.chaos ? 'danger' : 'secondary'}" id="chaos_${d.code}" ${p.error ? 'disabled' : ''}>
+                ${p.chaos ? '⚡ Chaos HTTP 503: ON' : 'Chaos HTTP 503: OFF'}
+              </button>
+            </div>
+          </div>
+
+          ${isLocked ? `<div class="gate-banner">Active UBID <code>${esc(detail.master.ubid)}</code> is currently in <code>LOCKED_PREREQUISITE</code> here. Approve KSPCB in Tab 03 to dispatch this record automatically.</div>` : ''}
+
+          ${p.error
+            ? `<p style="color:var(--crimson);font-weight:600">Portal unreachable on :${d.port} — ${esc(p.error)}</p>`
+            : (p.records && p.records.length)
+              ? `<div class="grid-2">${p.records.map(r => `
+                  <div class="card accent-${d.theme}" style="padding:18px;box-shadow:none;background:var(--bg-subtle)">
+                    <div class="card-head" style="margin-bottom:10px;padding-bottom:10px">
+                      <div>
+                        <strong class="mono" style="font-size:15.5px">${esc(r.legacy_app_id)}</strong>
+                        <div class="mono muted" style="font-size:11px;margin-top:2px">${esc(r.ubid)} · dept_version v${r.dept_version}</div>
+                      </div>
+                      ${badge(r.status)}
+                    </div>
+
+                    <div class="mono muted" style="font-size:10px;text-transform:uppercase;letter-spacing:0.06em">Native ${d.code} Database Record</div>
+                    <pre>${esc(pretty(r.payload))}</pre>
+
+                    <div class="actions" style="margin-bottom:14px">
+                      <button type="button" class="${d.btn}" data-approve="${d.code}" data-id="${esc(r.legacy_app_id)}" ${['PENDING_REVIEW', 'AMENDMENT_PENDING'].includes(r.status) ? '' : 'disabled'}>
+                        ✓ Approve ${d.code} Clearance
+                      </button>
+                    </div>
+
+                    <form class="editForm" data-dept="${d.code}" data-id="${esc(r.legacy_app_id)}" style="border-top:1px solid var(--hairline);padding-top:12px">
+                      <div class="fields-grid" style="margin-bottom:10px">
+                        <label class="field-wrap"><span class="field-title">Native Schema Field</span><select name="field">${Object.keys(r.payload || {}).map(k => `<option>${esc(k)}</option>`).join('')}</select></label>
+                        <label class="field-wrap"><span class="field-title">Officer Inspection Value</span><input name="value" placeholder="Enter new value" required></label>
+                      </div>
+                      <button type="submit" class="secondary" ${r.status === 'REJECTED' ? 'disabled' : ''}>Save Officer Local Edit</button>
+                    </form>
+                  </div>
+                `).join('')}</div>`
+              : `<p class="card-sub">No native records in <code>${d.db}</code> yet.</p>`
+          }
+        </div>`;
+
+      const chaosBtn = $('chaos_' + d.code);
+      if (chaosBtn) {
+        chaosBtn.onclick = () => runAction(async () => {
+          const next = !portals[d.code].chaos;
+          await req(mockUrl(d.port, `/mock/chaos/${d.code}`), 'POST', { simulate_503: next });
+          return `${d.code} (:${d.port}) HTTP 503 Chaos Mode is now ${next ? 'ON' : 'OFF'}.`;
+        }, `${d.code} Chaos Updated`);
+      }
+
+      zone.onclick = e => {
+        const b = e.target.closest('button[data-approve]');
+        if (!b) return;
+        runAction(async () => {
+          await api(`/api/demo/officer-action/${b.dataset.approve}/${E(b.dataset.id)}`, 'POST', { action: 'APPROVE' });
+          return `${b.dataset.id} approved and Bridge saga notified.`;
+        }, `${d.code} Clearance Approved`);
+      };
+
+      zone.onsubmit = e => {
+        e.preventDefault();
+        const f = e.target;
+        if (!f.matches('.editForm')) return;
+        runAction(async () => {
+          const k = f.elements.field.value, v = validateField(k, f.elements.value.value);
+          await api(`/api/demo/officer-action/${f.dataset.dept}/${E(f.dataset.id)}`, 'POST', {
+            action: 'MODIFY_FIELDS',
+            updated_fields: { [k]: v }
+          });
+          return `Officer edited ${k} → ${v}`;
+        }, 'Officer Edit Synced');
+      };
+    }
+
+    /* TAB 06: KUM ADJUDICATION DESK */
+    function renderConflicts() {
+      if ($('conflictsZone').contains(document.activeElement)) return;
+      const held = apps.filter(a => a.master.conflict_flag);
+      $('conflictsZone').innerHTML = held.length
+        ? held.map(({ master: m }) => {
+            const c = m.conflict_details || {};
+            return `
+              <div class="card accent-alert">
+                <div class="card-head">
+                  <div>
+                    <h3 class="mono" style="margin:0;font-size:16.5px">${esc(m.ubid)} · ${esc(m.enterprise_name)}</h3>
+                    <p class="card-sub">Divergence detected in department: <strong>${esc(c.dept_code)}</strong></p>
+                  </div>
+                  ${badge('CONFLICT_HOLD')}
+                </div>
+                <div style="margin-bottom:16px">
+                  ${renderTable(
+                    ['Canonical Field', 'SWS Citizen Value', 'Department Officer Value'],
+                    [[`<code>${esc(c.field)}</code>`, `<pre style="margin:0">${esc(pretty(c.sws_value))}</pre>`, `<pre style="margin:0">${esc(pretty(c.dept_value))}</pre>`]]
+                  )}
+                </div>
+                <form class="resolveForm" data-id="${esc(m.ubid)}">
+                  <label class="field-wrap"><span class="field-title">KUM Nodal Officer Adjudication Notes</span>
+                    <textarea name="notes" rows="2" placeholder="Document official adjudication rationale for audit trail..."></textarea>
+                  </label>
+                  <div class="actions" style="margin-top:14px">
+                    <button type="submit" name="choice" value="KEEP_SWS" class="btn-cobalt">Resolve: Keep SWS Value</button>
+                    <button type="submit" name="choice" value="ACCEPT_DEPT" class="btn-forest">Resolve: Accept Department Value</button>
+                  </div>
+                </form>
+              </div>`;
+          }).join('')
+        : `<div class="card"><p class="card-sub">✓ No applications are currently held in <code>CONFLICT_HOLD</code>.</p></div>`;
+    }
+
+    $('conflictsZone').onsubmit = e => {
+      e.preventDefault();
+      const f = e.target, choice = e.submitter?.value;
+      if (!choice) return;
+      runAction(async () => {
+        await api(`/api/kum/conflicts/${E(f.dataset.id)}/resolve`, 'POST', {
+          resolution_choice: choice,
+          nodal_notes: f.elements.notes.value
+        });
+        return `Resolved via ${choice}`;
+      }, 'KUM Conflict Resolved');
+    };
+
+    /* TAB 07: SHA-256 AUDIT LEDGER & STICKERS */
+    function renderLedger() {
+      if (!detail) {
+        $('ledgerZone').innerHTML = `<div class="card"><p class="card-sub">Select an active Master UBID to inspect Bridge idempotency stickers and the SHA-256 hash chain.</p></div>`;
+        return;
+      }
+      const stickers = detail.idempotency_stickers || [],
+        audit = detail.audit_ledger || [];
+
+      let chainValid = true;
+      for (let i = 1; i < audit.length; i++) {
+        if (audit[i].prev_hash !== audit[i - 1].entry_hash) { chainValid = false; break; }
+      }
+
+      $('ledgerZone').innerHTML = `
+        <div class="card accent-cobalt">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Bridge-Side Idempotency Stickers (${stickers.length})</h2>
+              <p class="card-sub">Deterministic dispatch keys preventing duplicate outbound submissions during HTTP 503 retries.</p>
+            </div>
+            <span class="spec-pill">bridge.db // idempotency_stickers</span>
+          </div>
+          ${renderTable(
+            ['Sticker Key', 'Target Department', 'Recorded Timestamp'],
+            stickers.length
+              ? stickers.map(x => [`<code>${esc(x.sticker_id)}</code>`, `<strong>${esc(x.dept_code)}</strong>`, `<span class="mono">${esc(x.created_at)}</span>`])
+              : [['—', 'No idempotency stickers recorded yet', '—']]
+          )}
+        </div>
+
+        <div class="card accent-forest">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Tamper-Evident SHA-256 Audit Ledger (${audit.length})</h2>
+              <p class="card-sub">Sequential cryptographic chain anchored at <code>GENESIS_0000</code>.</p>
+            </div>
+            <div class="actions">
+              <span class="pill ${chainValid ? 'approved' : 'conflict_hold'}">${chainValid ? '✓ CHAIN LINKAGE VERIFIED' : '✕ CHAIN MISMATCH'}</span>
+              <span class="spec-pill">GET /api/audit/${esc(detail.master.ubid)}</span>
+            </div>
+          </div>
+          ${renderTable(
+            ['Seq', 'Timestamp', 'Actor', 'Event Action', 'Dept', 'Details', 'Cryptographic Chain'],
+            audit.map((x, idx) => [
+              `<strong class="mono">#${esc(x.id)}</strong>`,
+              `<span class="mono" style="font-size:11px">${esc(x.timestamp)}</span>`,
+              `<strong>${esc(x.actor)}</strong>`,
+              `<span class="pill pending_review">${esc(x.action)}</span>`,
+              `<strong>${esc(x.details?.dept_code ?? x.details?.department ?? '—')}</strong>`,
+              `<pre style="margin:0">${esc(pretty(x.details))}</pre>`,
+              `<button type="button" class="secondary" style="padding:5px 10px;font-size:11px" onclick="inspectAuditEntry(${idx})">Verify Hash</button>`
+            ])
+          )}
+        </div>`;
+    }
+
+    window.inspectAuditEntry = idx => {
+      const entry = detail?.audit_ledger?.[idx];
+      if (!entry) return;
+      openDrawer(
+        'SHA-256 CHAIN VERIFICATION',
+        `Ledger Entry #${entry.id} · ${entry.action}`,
+        `<p class="card-sub">Each record binds its payload to the preceding SHA-256 digest:</p>
+         <pre>entry_hash:\n${esc(entry.entry_hash)}\n\nprev_hash:\n${esc(entry.prev_hash)}\n\npayload_details:\n${esc(pretty(entry.details))}</pre>`
+      );
+    };
+
+    refresh();
+    setInterval(() => { if (!busy && !loading) refresh(); }, 5000);
+  </script>
+</body>
+</html>
